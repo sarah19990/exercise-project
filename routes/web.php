@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductEnquiryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('homepage');
 
+Route::post('/enquiry/{product}', [ProductEnquiryController::class, 'send'])->name('product.enquiry');
+
 Route::resource('/page', PageController::class)->only(['show']);
 
 Route::resource('/product', ProductController::class)->only(['show']);
+
+
